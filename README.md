@@ -28,7 +28,7 @@ Photo: [*Elk Bath* by John McColgan, U.S. Forest Service (public domain)](https:
 
 ### Model evaluation
 
-![The deployed dashboard’s About the model and evaluation panel with held-out results for all four classes](docs/ain-live-evaluation.webp)
+![The deployed dashboard’s About the model and evaluation panel with held-out results for all four classes](docs/ain-model-evaluation-panel.webp)
 
 ## What the model gets right and where it struggles
 
