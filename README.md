@@ -2,13 +2,27 @@
 
 **Can a small CNN distinguish smoke from fire and recognize road accidents?** This project trains a five-block convolutional network from scratch and lets you test it on an image or short video in Streamlit.
 
-[العربية](README.ar.md) · [Companion Streamlit demo](https://ain-eye-of-the-city.streamlit.app/) · [Quick start](#quick-start) · [Project guide](#project-guide) · [Training notebook](train.ipynb) · [Course paper](docs/Eye_of_the_City.pdf)
+[العربية](README.ar.md) · [Companion Streamlit demo](https://ain-eye-of-the-city.streamlit.app/) · [Streamlit screenshots](#streamlit-ui-screenshots) · [Quick start](#quick-start) · [Project guide](#project-guide) · [Training notebook](train.ipynb) · [Course paper](docs/Eye_of_the_City.pdf)
 
 | Test accuracy | Macro F1 | Test images | Training images |
 |:---:|:---:|:---:|:---:|
 | **91.31%** | **0.897** | **11,142** | **16,000** |
 
 **Project scope** · This standalone prototype covers one planned feature of the Detection Agent in **Ain Elmadina**, a multi-agent platform for urban monitoring. Integration is future work. Each prediction describes a whole scene and provides no bounding boxes.
+
+## Streamlit UI screenshots
+
+These screenshots show the current local Streamlit app in this repository.
+
+### Dashboard and upload
+
+![Current Streamlit dashboard showing the upload panel and analysis settings](docs/streamlit-overview.webp)
+
+### Video analysis and timeline
+
+![Current Streamlit video results showing frame votes, the time slider and CSV export](docs/streamlit-video-test.webp)
+
+*The video screenshot uses a synthetic clip to show how the controls work. It is not a model accuracy example.*
 
 ## What the model gets right and where it struggles
 
@@ -33,17 +47,6 @@ Rows show true labels. Columns show predictions. The scores below apply to still
 </details>
 
 ## Try the demo
-
-![Local Streamlit dashboard with upload and analysis controls](docs/streamlit-overview.webp)
-
-<details>
-<summary>See the video timeline controls</summary>
-
-![Video result with votes, a sampled-time selector, and CSV download](docs/streamlit-video-test.webp)
-
-The second screenshot uses a synthetic test clip to demonstrate the controls, not to evaluate model accuracy.
-
-</details>
 
 Open the [companion Streamlit dashboard](https://ain-eye-of-the-city.streamlit.app/) for an online preview maintained in the [reference project](https://github.com/Noga-66/AI-Based-Fire-and-Accident-Detection-and-Analysis-System). It is separate from this repository’s local app; the screens and available controls can differ.
 
