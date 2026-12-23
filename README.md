@@ -1,4 +1,6 @@
-# Visual Incident Classification
+# Ain Elmadina | Visual Incident Classifier
+
+**A standalone prototype for one feature of Ain Elmadina’s Detection Agent.**
 
 **Can a small CNN distinguish smoke from fire and recognize road accidents?** This project trains a five-block convolutional network from scratch and lets you test it on an image or short video in Streamlit.
 
