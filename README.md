@@ -14,17 +14,15 @@
 
 ## Streamlit UI screenshots
 
-These screenshots show the current local Streamlit app in this repository.
+Captured from the [latest hosted AIN demo](https://ain-eye-of-the-city.streamlit.app/), maintained in [Nada Hossam’s project repository](https://github.com/Noga-66/AI-Based-Fire-and-Accident-Detection-and-Analysis-System). The local app in this repository has a different layout.
 
-### Dashboard and upload
+### Hosted dashboard
 
-![Current Streamlit dashboard showing the upload panel and analysis settings](docs/streamlit-overview.webp)
+![The deployed AIN dashboard with its radar illustration, model summary and upload panel](docs/ain-live-dashboard.webp)
 
-### Video analysis and timeline
+### Scene input and model evaluation
 
-![Current Streamlit video results showing frame votes, the time slider and CSV export](docs/streamlit-video-test.webp)
-
-*The video screenshot uses a synthetic clip to show how the controls work. It is not a model accuracy example.*
+![The deployed AIN scene upload, analysis panel and expanded CNN evaluation](docs/ain-live-evaluation.webp)
 
 ## What the model gets right and where it struggles
 
