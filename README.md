@@ -2,7 +2,7 @@
 
 **Can a small CNN distinguish smoke from fire and recognize road accidents?** This project trains a five-block convolutional network from scratch and lets you test it on an image or short video in Streamlit.
 
-[Run the app](#run-locally) · [Training notebook](train.ipynb) · [Course paper](docs/Eye_of_the_City.pdf) · [Streamlit source](app.py)
+**[Try the live Streamlit demo ↗](https://ain-eye-of-the-city.streamlit.app/)** · [Run locally](#run-locally) · [Training notebook](train.ipynb) · [Course paper](docs/Eye_of_the_City.pdf) · [Streamlit source](app.py)
 
 | Test accuracy | Macro F1 | Test images | Training images |
 |:---:|:---:|:---:|:---:|
@@ -33,6 +33,8 @@ Rows show true labels. Columns show predictions. The scores below apply to still
 </details>
 
 ## How the Streamlit demo works
+
+The [hosted interface](https://ain-eye-of-the-city.streamlit.app/) lets you sample a frame every **0.25–2 seconds** (default **0.5 seconds**) with a limit of 240 sampled frames per clip. The local app in this repository uses a fixed 0.5-second interval. The diagram shows the default path.
 
 ```mermaid
 flowchart TD
