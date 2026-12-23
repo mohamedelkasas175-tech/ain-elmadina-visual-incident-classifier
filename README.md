@@ -2,7 +2,7 @@
 
 **Can a small CNN distinguish smoke from fire and recognize road accidents?** This project trains a five-block convolutional network from scratch and lets you test it on an image or short video in Streamlit.
 
-**[Try the live Streamlit demo ↗](https://ain-eye-of-the-city.streamlit.app/)** · [Run locally](#run-locally) · [Training notebook](train.ipynb) · [Course paper](docs/Eye_of_the_City.pdf) · [Streamlit source](app.py)
+[العربية](README.ar.md) · [Companion Streamlit demo](https://ain-eye-of-the-city.streamlit.app/) · [Quick start](#quick-start) · [Project guide](#project-guide) · [Training notebook](train.ipynb) · [Course paper](docs/Eye_of_the_City.pdf)
 
 | Test accuracy | Macro F1 | Test images | Training images |
 |:---:|:---:|:---:|:---:|
@@ -32,39 +32,78 @@ Rows show true labels. Columns show predictions. The scores below apply to still
 
 </details>
 
-## How the Streamlit demo works
+## Try the demo
 
-The [hosted interface](https://ain-eye-of-the-city.streamlit.app/) lets you sample a frame every **0.25–2 seconds** (default **0.5 seconds**) with a limit of 240 sampled frames per clip. The local app in this repository uses a fixed 0.5-second interval. The diagram shows the default path.
+![Local Streamlit dashboard with upload and analysis controls](docs/streamlit-overview.webp)
+
+<details>
+<summary>See the video timeline controls</summary>
+
+![Video result with votes, a sampled-time selector, and CSV download](docs/streamlit-video-test.webp)
+
+The second screenshot uses a synthetic test clip to demonstrate the controls, not to evaluate model accuracy.
+
+</details>
+
+Open the [companion Streamlit dashboard](https://ain-eye-of-the-city.streamlit.app/) for an online preview maintained in the [reference project](https://github.com/Noga-66/AI-Based-Fire-and-Accident-Detection-and-Analysis-System). It is separate from this repository’s local app; the screens and available controls can differ.
+
+In this repository’s app, upload a JPG or PNG, or a short MP4, MOV or AVI. Pick a video sampling interval (0.5 seconds by default) and select **Analyze scene**.
+
+| Input | What you’ll see |
+|---|---|
+| Image | One predicted class and all four model scores |
+| Video | Votes across up to 240 sampled frames, a time selector to inspect any sampled prediction, and a downloadable CSV timeline |
+
+The four labels are **Fire**, **Smoke**, **Accident** and **Normal**. If 15 of 20 samples are classified as Normal, the video summary shows Normal with 75% of the frame votes. That percentage is **not** a probability or a video accuracy score. Inspect the timeline for brief events and ties. Changing the sampling interval requires rerunning analysis; moving the result time selector does not.
 
 ```mermaid
 flowchart TD
     I[Image] --> R[Resize RGB to 128 × 128]
-    V[Short video] --> S[Sample every 0.5 seconds]
+    V[Short video] --> S[Sample at selected interval]
     S --> R
     R --> C[Five convolution blocks]
     C --> P[Four softmax scores per frame]
     P -->|Image| A[Top label and scores]
-    P -->|Video| B[Most frequent label and vote counts]
+    P -->|Video| B[Vote counts and timestamped predictions]
 ```
 
-The four labels are **Fire**, **Smoke**, **Accident** and **Normal**. For example, if a clip produces six Smoke votes and four Fire votes, the app returns Smoke. Short events can disappear between samples or lose the vote.
+## Quick start
 
-## Run locally
+The trained weights and datasets are **not bundled**. To generate the required model, use the [training notebook](train.ipynb) locally or in Colab. Run it through **Part 7a** and put the resulting `ain_cnn_simple.keras` next to `app.py`. You only need to train or obtain a compatible trusted copy of the model once. To explore without training, use the companion demo above.
 
-Use a fresh Python environment. From the repository root run
+### Run locally
+
+Clone or download the full repository and open its folder. The steps below target Python 3.12.
+
+**Windows:** Double-click [Run_Windows.bat](Run_Windows.bat). It creates `.venv` if needed, installs the requirements, and runs the app locally. The first install needs internet access. Or run:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address localhost
+```
+
+**macOS / Linux:**
 
 ```bash
-python -m pip install -r requirements.txt
-jupyter lab train.ipynb
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py --server.address localhost
 ```
 
-Run the notebook through Part 7a to create **ain_cnn_simple.keras** beside **app.py**. The datasets and trained weights are excluded. If using Colab, download the saved model and place it alongside the app locally. Then run
+Open the local URL printed by Streamlit (usually `http://localhost:8501`). Press **Ctrl+C** to stop it. To run the training notebook in the same environment, use its Python executable with `-m jupyterlab train.ipynb`. If a video will not decode, try a short H.264 MP4.
 
-```bash
-python -m streamlit run app.py
-```
+## Project guide
 
-Upload a JPG or PNG image, or a short MP4, MOV or AVI clip. The app samples roughly two frames per second and returns the most frequent label.
+| File | Purpose |
+|---|---|
+| [app.py](app.py) | Streamlit upload, analysis controls, charts and CSV export |
+| [engine.py](engine.py) | RGB preprocessing, frame sampling, model inference and tallying votes |
+| [train.ipynb](train.ipynb) | Data preparation, CNN training, evaluation and model export |
+| [requirements.txt](requirements.txt) · [Run_Windows.bat](Run_Windows.bat) | Dependencies and Windows launcher |
+| [results/](results/) · [Course paper](docs/Eye_of_the_City.pdf) | Evaluation figures and research context |
+
+The input is 128 × 128 RGB, and the output order is **Fire, Smoke, Accident, Normal**. The CNN rescales input internally; do not divide pixels by 255 a second time. This is a scene classifier, not a detector with bounding boxes or an emergency monitoring system.
 
 ## Training design
 
@@ -88,6 +127,8 @@ KaggleHub downloads version 3 of the [road dataset](https://www.kaggle.com/datas
 The notebook indexes 73,618 images. It reserves 9,372 for validation, caps the training sample at 16,000 and excludes two invalid test files. The remaining training pool is unused. Potential near-duplicates across splits may inflate the reported results. An independent evaluation on new camera locations would help measure generalization.
 
 ## Team
+
+This is a collaborative course project. The [companion dashboard by Nada Hossam](https://github.com/Noga-66/AI-Based-Fire-and-Accident-Detection-and-Analysis-System) inspired the documentation layout and video workflow in this repository. The linked dashboard is distinct from the local implementation here.
 
 Mohamed Elkasas · Seif Aldeen Mohamed · Mohamed Alaa Amer · Youssef Ibrahim · Molham Ahmed · Nada Hossam · Rahma Ahmed
 
