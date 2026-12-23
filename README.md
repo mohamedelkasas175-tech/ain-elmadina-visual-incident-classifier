@@ -20,9 +20,15 @@ Captured from the [latest hosted AIN demo](https://ain-eye-of-the-city.streamlit
 
 ![The deployed AIN dashboard with its radar illustration, model summary and upload panel](docs/ain-live-dashboard.webp)
 
-### Scene input and model evaluation
+### Image classification example
 
-![The deployed AIN scene upload, analysis panel and expanded CNN evaluation](docs/ain-live-evaluation.webp)
+![The hosted demo classifies a real wildfire photograph as Fire with a model score of 99.9 percent](docs/ain-live-prediction.webp)
+
+Photo: [*Elk Bath* by John McColgan, U.S. Forest Service (public domain)](https://commons.wikimedia.org/wiki/File:Deerfire.jpg). The displayed score is the model’s output for this image, not its overall accuracy.
+
+### Model evaluation
+
+![The deployed dashboard’s About the model and evaluation panel with held-out results for all four classes](docs/ain-live-evaluation.webp)
 
 ## What the model gets right and where it struggles
 
