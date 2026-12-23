@@ -1,0 +1,9 @@
+tensorflow
+streamlit
+opencv-python-headless
+numpy
+pandas
+matplotlib
+scikit-learn
+kagglehub
+jupyterlab
